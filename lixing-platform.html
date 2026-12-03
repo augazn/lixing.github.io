@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>砺行 · 备考备赛一站式平台</title>
+<style>
+  :root{
+    --primary:#2f54eb; --primary-dark:#1d39c4; --primary-light:#eef3ff;
+    --accent:#fa8c16; --bg:#f4f6fb; --card:#ffffff; --text:#1f2533;
+    --text-2:#5a6478; --border:#e3e8f4; --green:#52c41a; --red:#f5222d;
+    --radius:14px; --shadow:0 2px 12px rgba(31,45,92,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px;}
+
+  /* ===== 顶部导航 ===== */
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+  .nav{display:flex;align-items:center;gap:6px;height:62px;overflow-x:auto;}
+  .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;color:var(--primary-dark);white-space:nowrap;margin-right:14px;}
+  .logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2f54eb,#722ed1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;}
+  .nav button{border:none;background:none;padding:9px 15px;border-radius:9px;font-size:14.5px;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:.2s;}
+  .nav button:hover{background:var(--primary-light);color:var(--primary-dark);}
+  .nav button.active{background:var(--primary);color:#fff;font-weight:600;}
+
+  /* ===== 通用板块 ===== */
+  main{padding:34px 0 70px;}
+  .page{display:none;}
+  .page.active{display:block;animation:fadeIn .35s;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .page-title{font-size:26px;font-weight:800;margin-bottom:6px;}
+  .page-sub{color:var(--text-2);font-size:14.5px;margin-bottom:24px;max-width:760px;}
+  .grid{display:grid;gap:18px;}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+  .card h3{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);display:inline-block;}
+  .tag{display:inline-block;background:var(--primary-light);color:var(--primary-dark);border-radius:6px;padding:2px 9px;font-size:12.5px;margin:2px 4px 2px 0;}
+  .tag.orange{background:#fff7e8;color:#d46b08;}
+  .tag.green{background:#f6ffed;color:#389e0d;}
+  .muted{color:var(--text-2);font-size:13px;}
+  .divider{border-top:1px dashed var(--border);margin:16px 0;}
+
+  /* ===== 按钮 ===== */
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:9px;padding:10px 20px;font-size:14.5px;cursor:pointer;transition:.2s;font-family:inherit;}
+  .btn-primary{background:var(--primary);color:#fff;}
+  .btn-primary:hover{background:var(--primary-dark);}
+  .btn-ghost{background:#fff;border:1px solid var(--border);color:var(--text-2);}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn-sm{padding:6px 14px;font-size:13px;}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(120deg,#1d39c4 0%,#2f54eb 55%,#722ed1 100%);border-radius:20px;color:#fff;padding:52px 46px;margin-bottom:26px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.09);}
+  .hero::before{content:"";position:absolute;right:120px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07);}
+  .hero h1{font-size:33px;margin-bottom:12px;position:relative;}
+  .hero p{opacity:.88;font-size:15.5px;max-width:640px;position:relative;}
+  .hero .hero-btns{margin-top:24px;position:relative;display:flex;gap:12px;flex-wrap:wrap;}
+  .hero .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;}
+  .feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px;}
+  .feature-strip .card{padding:18px;text-align:center;}
+  .feature-strip .num{font-size:24px;font-weight:800;color:var(--primary);}
+
+  /* ===== 上传区 ===== */
+  .upload-zone{border:2px dashed #b7c6f5;border-radius:12px;padding:26px;text-align:center;background:#fafbff;cursor:pointer;transition:.2s;}
+  .upload-zone:hover{border-color:var(--primary);background:var(--primary-light);}
+  .upload-zone svg{width:40px;height:40px;stroke:var(--primary);margin-bottom:8px;}
+  textarea,input[type="text"],input[type="date"],select{width:100%;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--text);background:#fff;outline:none;transition:.2s;}
+  textarea:focus,input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,84,235,.12);}
+  textarea{resize:vertical;min-height:96px;}
+  .form-row{margin-bottom:14px;}
+  .form-row label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--text);}
+
+  /* ===== 计划/清单 ===== */
+  .phase{border-left:3px solid var(--primary);background:#fafbff;border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:12px;}
+  .phase h4{font-size:15px;color:var(--primary-dark);margin-bottom:5px;}
+  .phase ul{margin-left:18px;font-size:13.5px;color:var(--text-2);}
+  .task-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px;font-size:14px;background:#fff;transition:.2s;}
+  .task-item.done{background:#f6ffed;border-color:#b7eb8f;color:#389e0d;text-decoration:line-through;}
+  .task-item input{width:17px;height:17px;accent-color:var(--green);cursor:pointer;}
+  .countdown{font-size:34px;font-weight:800;color:var(--accent);}
+
+  /* ===== 竞赛卡片 ===== */
+  .comp-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:.2s;}
+  .comp-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(31,45,92,.13);}
+  .comp-card .comp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .comp-card h4{font-size:16px;}
+  .comp-card .field{font-size:12px;background:var(--primary-light);color:var(--primary-dark);border-radius:5px;padding:2px 8px;white-space:nowrap;}
+  .kv{font-size:13.5px;display:flex;gap:7px;}
+  .kv b{color:var(--text-2);font-weight:600;white-space:nowrap;font-size:12.5px;}
+  .comp-card ol{margin:4px 0 0 18px;font-size:13px;color:var(--text-2);}
+  .search-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .search-bar input{flex:1;min-width:220px;}
+
+  /* ===== 面试模拟 ===== */
+  .mock-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .q-box{background:linear-gradient(135deg,#1d39c4,#531dab);color:#fff;border-radius:12px;padding:20px;min-height:120px;font-size:16px;line-height:1.7;position:relative;}
+  .q-box .q-no{position:absolute;top:12px;right:16px;font-size:12.5px;opacity:.75;}
+  .timer{font-variant-numeric:tabular-nums;font-size:30px;font-weight:800;color:var(--primary);text-align:center;background:var(--primary-light);border-radius:10px;padding:10px;margin:12px 0;}
+  .timer.warn{color:var(--accent);}
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+  .stat-chip{flex:1;min-width:110px;background:#fafbff;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+  .stat-chip .v{font-size:20px;font-weight:800;color:var(--primary-dark);}
+  .stat-chip .k{font-size:12px;color:var(--text-2);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+  th{background:#fafbff;color:var(--text-2);font-weight:600;font-size:12.5px;}
+  .score-badge{display:inline-block;border-radius:7px;padding:1px 9px;font-weight:700;font-size:12.5px;}
+  .score-good{background:#f6ffed;color:#389e0d;}
+  .score-mid{background:#fffbe6;color:#d48806;}
+  .score-bad{background:#fff1f0;color:#cf1322;}
+  .tip-list li{font-size:13.5px;margin-bottom:6px;margin-left:18px;color:var(--text-2);}
+  .tip-list li b{color:var(--text);}
+
+  /* ===== 助手 ===== */
+  .chat-box{height:430px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:16px;background:#fafbff;}
+  .msg{max-width:82%;padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:12px;white-space:pre-wrap;word-break:break-word;}
+  .msg.bot{background:#fff;border:1px solid var(--border);border-top-left-radius:3px;}
+  .msg.user{background:var(--primary);color:#fff;margin-left:auto;border-top-right-radius:3px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+  .chip{border:1px solid var(--border);background:#fff;border-radius:20px;padding:5px 13px;font-size:12.5px;cursor:pointer;color:var(--text-2);transition:.2s;}
+  .chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+  .ask-row{display:flex;gap:10px;margin-top:12px;}
+  .ask-row input{flex:1;}
+  .typing{font-size:12px;color:var(--text-2);padding-left:4px;}
+
+  .footer-note{margin-top:30px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;font-size:12.5px;color:var(--text-2);}
+  .badge-soon{background:#fff7e8;color:#d46b08;border-radius:5px;font-size:11.5px;padding:1px 7px;}
+
+  /* ===== 弹窗（权限申请 / 设置指引） ===== */
+  .modal-mask{position:fixed;inset:0;background:rgba(15,22,45,.55);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;animation:fadeIn .25s;}
+  .modal{background:#fff;border-radius:14px;padding:26px;max-width:430px;width:100%;box-shadow:0 12px 40px rgba(15,22,45,.3);animation:fadeIn .25s;}
+  .ci-mode.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .iv-mode.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .cat-chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  @keyframes pulseRec{0%,100%{opacity:1;}50%{opacity:.35;}}
+  #ci-rec{animation:pulseRec 1.2s infinite;}
+  @media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr;}.feature-strip{grid-template-columns:1fr 1fr;}.mock-layout{grid-template-columns:1fr;}}
+  @media(max-width:620px){.grid-2,.grid-3{grid-template-columns:1fr;}.hero{padding:34px 24px;}.hero h1{font-size:25px;}}
+</style>
+<base target="_blank">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">砺</span>砺行 · 备考备赛平台</div>
+    <button class="active" data-tab="home">首页</button>
+    <button data-tab="prep">备考中心</button>
+    <button data-tab="interview">面试模拟</button>
+    <button data-tab="comp">备赛中心</button>
+    <button data-tab="comp-interview">竞赛面试官</button>
+    <button data-tab="assistant">快捷助手</button>
+  </div>
+</header>
+<main class="container">
+
+<!-- ==================== 首页 ==================== -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <h1>让每一次大考与竞赛，都有章可循</h1>
+    <p>上传考试大纲即可获得个性化备考方案；AI 面试官全程计时并记录作答情况，给出针对性改进建议；汇聚主流学科竞赛的赛程、报名方式与备赛路线；更有全天候快捷助手随时答疑。</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="goTab('prep')">开始定制备考计划</button>
+      <button class="btn btn-ghost" onclick="goTab('interview')">体验模拟面试</button>
+      <button class="btn btn-ghost" onclick="goTab('comp')">浏览竞赛日程</button>
+    </div>
+  </div>
+  <div class="feature-strip">
+    <div class="card"><div class="num">01</div><b>大纲智能解析</b><div class="muted">上传大纲 / 粘贴考试范围，自动识别科目与考点，生成三阶段计划</div></div>
+    <div class="card"><div class="num">02</div><b>计时面试模拟</b><div class="muted">还原真实面试追问场景，记录每题反应时长与作答内容</div></div>
+    <div class="card"><div class="num">03</div><b>竞赛信息库</b><div class="muted">赛程、报名方式、提交渠道与分学科备赛方案一站聚合</div></div>
+    <div class="card"><div class="num">04</div><b>7×24 快捷助手</b><div class="muted">备考规划、心理疏导、竞赛策略，随时提问即时解答</div></div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3><span class="dot"></span>我的面试训练记录</h3>
+      <div id="history-list"><p class="muted">暂无记录。完成一次模拟面试后，成绩与用时将自动保存在本机浏览器中。</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="clearHistory()" style="margin-top:8px;">清空记录</button>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>今日备考清单</h3>
+      <p class="muted" style="margin-bottom:10px;">在「备考中心」生成计划后，每日任务会出现在这里，勾选自动保存进度。</p>
+      <div id="home-tasks"><p class="muted">尚未生成备考计划。</p></div>
+    </div>
+  </div>
+  <div class="footer-note">
+    <b>说明：</b>本页面为可离线运行的演示版本。大纲解析采用本地关键词算法模拟；快捷助手为内置知识库问答，正式上线时可无缝替换为大模型 API；竞赛时间信息整理自各赛事官网及高校教务处公开通知，请以主办方最新公告为准。
+  </div>
+</section>
+
+<!-- ==================== 备考中心 ==================== -->
+<section class="page" id="page-prep">
+  <div class="page-title">备考中心</div>
+  <p class="page-sub">第一步：上传考试大纲文件，或直接粘贴考试范围文字（支持从大纲 PDF/Word 中复制文字）。系统将识别考试类型与科目考点，结合你的考试日期生成专属三阶段备考方案与每日任务清单。</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3><span class="dot"></span>上传考试大纲 / 考试范围</h3>
+      <div class="upload-zone" id="upload-zone">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" stroke-linecap="round"/></svg>
+        <div style="font-weight:600;">点击选择文件，或把大纲文件拖到这里</div>
+        <div class="muted" style="margin-top:4px;">支持 .txt / .md 文本文件（PDF、Word 请把文字粘贴到下方文本框）</div>
+        <input type="file" id="file-input" accept=".txt,.md,.markdown" style="display:none;">
+      </div>
+      <p class="muted" id="file-name" style="margin-top:8px;"></p>
+      <div class="divider"></div>
+      <div class="form-row">
+        <label>或直接粘贴考试范围文字：</label>
+        <textarea id="outline-text" placeholder="示例：2027年硕士研究生入学考试 数学（一）考试大纲：高等数学（函数极限连续、一元函数微分学、一元函数积分学…）、线性代数（行列式、矩阵、向量…）、概率论与数理统计……"></textarea>
+      </div>
+      <div class="form-row">
+        <label>考试日期：</label>
+        <input type="date" id="exam-date">
+      </div>
+      <button class="btn btn-primary" id="btn-parse">解析大纲并生成计划</button>
+      <p class="muted" id="parse-status" style="margin-top:10px;"></p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>解析结果与备考计划</h3>
+      <div id="parse-result"><p class="muted">等待大纲输入……识别到内容后，这里会显示考试类型、科目考点与倒计时。</p></div>
+    </div>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>三阶段备考路线</h3>
+      <div id="plan-out"><p class="muted">生成计划后展示基础 → 强化 → 冲刺三阶段任务安排。</p></div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>每日任务清单（自动保存）</h3>
+      <div class="countdown" id="countdown" style="display:none;"></div>
+      <p class="muted" id="countdown-label" style="display:none;margin-bottom:10px;">距离考试</p>
+      <div id="task-list"><p class="muted">生成计划后，这里会出现今天的复习任务，可逐项勾选。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 面试模拟 ==================== -->
+<section class="page" id="page-interview">
+  <div class="page-title">面试模拟（升学 / 求职类）</div>
+  <p class="page-sub">适用于考研复试、公务员与事业单位、教师资格、保研等含面试环节的考试。面试官将逐题提问，请点「开始作答」后进行口头练习并同时在文本框记录要点，系统会精确记录每题的思考与作答时长、回答字数与结构，结束后生成个性化改进报告。</p>
+  <div class="card" style="margin-bottom:18px;">
+    <div class="form-row" style="margin-bottom:0;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;">
+        <label>选择面试类型：</label>
+        <select id="iv-type">
+          <option value="kaoyan">考研复试</option>
+          <option value="gongwuyuan">公务员 / 事业单位</option>
+          <option value="jiaozi">教师资格</option>
+          <option value="baoyan">保研 / 夏令营</option>
+          <option value="liuxue">留学申请</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:auto;">
+        <span class="muted" style="font-size:12.5px;">作答模式：</span>
+        <button class="btn btn-ghost btn-sm iv-mode active" data-mode="text" onclick="setIvMode('text')">文字模式</button>
+        <button class="btn btn-ghost btn-sm iv-mode" data-mode="voice" onclick="setIvMode('voice')">语音模式</button>
+        <button class="btn btn-ghost btn-sm iv-mode" data-mode="video" onclick="setIvMode('video')">视频模式</button>
+      </div>
+      <button class="btn btn-primary" id="btn-iv-start">开始模拟面试</button>
+      <button class="btn btn-ghost" id="btn-iv-end" disabled>结束并生成报告</button>
+    </div>
+  </div>
+  <div class="mock-layout">
+    <div class="card">
+      <h3><span class="dot"></span>面试官</h3>
+      <div class="q-box" id="iv-question"><span style="opacity:.75;">点击「开始模拟面试」，面试官将提出第一个问题。</span><span class="q-no" id="iv-qno"></span></div>
+      <div class="timer" id="iv-timer">00:00</div>
+      <video id="iv-preview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-bottom:10px;background:#0b1020;"></video>
+      <div id="iv-rec" style="display:none;color:var(--red);font-size:12.5px;margin-bottom:8px;">● 正在录制，全程结束后可在报告中回放 / 下载</div>
+      <div class="stat-row">
+        <div class="stat-chip"><div class="v" id="iv-progress">0/0</div><div class="k">已完成题数</div></div>
+        <div class="stat-chip"><div class="v" id="iv-avg-dur">--</div><div class="k">平均用时</div></div>
+        <div class="stat-chip"><div class="v" id="iv-avg-score">--</div><div class="k">当前均分</div></div>
+      </div>
+      <div class="form-row">
+        <label>记录你的回答要点（系统将据此评估内容完整度与结构）：</label>
+        <textarea id="iv-answer" placeholder="点击「开始作答」后开始计时，把你的回答要点记录在这里……" disabled></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btn-iv-begin" disabled>开始作答（计时）</button>
+        <button class="btn btn-ghost" id="btn-iv-submit" disabled>提交本题</button>
+        <button class="btn btn-ghost" id="btn-iv-skip" disabled>跳过本题</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>作答记录与改进报告</h3>
+      <div id="iv-report"><p class="muted">每提交一题，这里会即时给出该题的时长、字数、结构评分与改进建议；全部完成或手动结束后生成总报告。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 备赛中心 ==================== -->
+<section class="page" id="page-comp">
+  <div class="page-title">备赛中心</div>
+  <p class="page-sub">本中心共收录 109 项赛事：其中 50 项依据《2026 年全省普通高校本专科生学科竞赛省级赛事目录》录入（上级部门组织赛事 15 项、省级赛事认可 35 项，标注「全国性赛事」者为纳入全国竞赛分析报告目录的赛事），51 项依据《江苏师范大学科文学院学生学科竞赛等级认定目录名单（2026 年）》录入（标注「校认定·A类/B类/C类」等级标签），另保留数模国赛、美赛、中国国际大学生创新大赛等全国性重点赛事的详细备赛方案。赛程与报名方式以主办方最新公告为准。</p>
+  <div class="search-bar">
+    <input type="text" id="comp-search" placeholder="搜索竞赛名称、学科方向或赛事类别，如：数学建模 / 创新 / 编程 / 省级赛事认可">
+    <button class="btn btn-ghost" onclick="document.getElementById('comp-search').value='';renderComps();">重置</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+    <button class="chip cat-chip active" data-cat="全部" onclick="setCompCat('全部')" style="font-size:13px;padding:6px 16px;">全部</button>
+    <button class="chip cat-chip" data-cat="上级部门组织" onclick="setCompCat('上级部门组织')" style="font-size:13px;padding:6px 16px;">上级部门组织赛事</button>
+    <button class="chip cat-chip" data-cat="省级赛事认可" onclick="setCompCat('省级赛事认可')" style="font-size:13px;padding:6px 16px;">省级赛事认可</button>
+    <button class="chip cat-chip" data-cat="省级赛事培育" onclick="setCompCat('省级赛事培育')" style="font-size:13px;padding:6px 16px;">省级赛事培育</button>
+  </div>
+  <div class="grid grid-3" id="comp-grid"></div>
+  <div class="footer-note">提示：本页为本地静态数据，用于演示。正式上线时可在本模块接入各赛事官网 / 教务处 API 或数据库，实现真正的实时赛程同步与报名提醒（订阅通知功能已预留入口）。</div>
+</section>
+
+<!-- ==================== 竞赛面试官 ==================== -->
+<section class="page" id="page-comp-interview">
+  <div class="page-title">竞赛面试官（路演 / 答辩模拟）</div>
+  <p class="page-sub">还原竞赛评审现场：评委围绕项目创新性、可行性、团队分工、数据与结果等维度连环提问，全程记录你的反应时长与回答情况，并给出针对性改善建议。支持三种作答模式：文字、语音、视频——选择语音/视频模式会立即弹出权限申请，授权后系统将录制你的答辩过程，可在报告中回放与下载。</p>
+  <div class="card" style="margin-bottom:18px;">
+    <div class="form-row" style="margin-bottom:0;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;">
+        <label>选择答辩场景：</label>
+        <select id="ci-type">
+          <option value="chuangxin">创新大赛项目路演</option>
+          <option value="shumo">数学建模论文答辩</option>
+          <option value="keyan">科研项目 / 挑战杯答辩</option>
+          <option value="yuyan">英语演讲与口才类竞赛</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-right:auto;">
+        <span class="muted" style="font-size:12.5px;">作答模式：</span>
+        <button class="btn btn-ghost btn-sm ci-mode active" data-mode="text" onclick="setCIMode('text')">文字模式</button>
+        <button class="btn btn-ghost btn-sm ci-mode" data-mode="voice" onclick="setCIMode('voice')">语音模式</button>
+        <button class="btn btn-ghost btn-sm ci-mode" data-mode="video" onclick="setCIMode('video')">视频模式</button>
+      </div>
+      <button class="btn btn-primary" id="btn-ci-start">开始答辩模拟</button>
+      <button class="btn btn-ghost" id="btn-ci-end" disabled>结束并生成报告</button>
+    </div>
+  </div>
+  <div class="mock-layout">
+    <div class="card">
+      <h3><span class="dot"></span>评委提问</h3>
+      <div class="q-box" id="ci-question"><span style="opacity:.75;">点击「开始答辩模拟」，评委将提出第一个问题。</span><span class="q-no" id="ci-qno"></span></div>
+      <div class="timer" id="ci-timer">00:00</div>
+      <video id="ci-preview" autoplay muted playsinline style="display:none;width:100%;border-radius:10px;margin-bottom:10px;background:#0b1020;"></video>
+      <div id="ci-rec" style="display:none;color:var(--red);font-size:12.5px;margin-bottom:8px;">● 正在录制，全程结束后可在报告中回放 / 下载</div>
+      <div class="stat-row">
+        <div class="stat-chip"><div class="v" id="ci-progress">0/0</div><div class="k">已完成题数</div></div>
+        <div class="stat-chip"><div class="v" id="ci-avg-dur">--</div><div class="k">平均用时</div></div>
+        <div class="stat-chip"><div class="v" id="ci-avg-score">--</div><div class="k">当前均分</div></div>
+      </div>
+      <div class="form-row">
+        <label>记录你的答辩要点：</label>
+        <textarea id="ci-answer" placeholder="点击「开始作答」后开始计时……" disabled></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btn-ci-begin" disabled>开始作答（计时）</button>
+        <button class="btn btn-ghost" id="btn-ci-submit" disabled>提交本题</button>
+        <button class="btn btn-ghost" id="btn-ci-skip" disabled>跳过本题</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>答辩记录与改进报告</h3>
+      <div id="ci-report"><p class="muted">提交回答后即时生成本题评估；结束后输出总报告与备赛建议。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 快捷助手 ==================== -->
+<section class="page" id="page-assistant">
+  <div class="page-title">快捷助手</div>
+  <p class="page-sub">备考规划、竞赛策略、心态调节、面试技巧——随时提问，即时获得专业解答。也可以点击下方常见问题快速发起对话。（演示版使用内置知识库，接入大模型 API 后可获得无限问答能力。）</p>
+  <div class="card">
+    <div class="chat-box" id="chat-box">
+      <div class="msg bot">你好，我是砺行快捷助手。无论是制定复习计划、选择竞赛、准备面试还是调节考前心态，都可以直接问我。试试点击下方常见问题，或输入你的问题。</div>
+    </div>
+    <div class="chips" id="faq-chips"></div>
+    <div class="ask-row">
+      <input type="text" id="ask-input" placeholder="输入你的问题，回车发送……">
+      <button class="btn btn-primary" id="btn-ask">提问</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 权限申请弹窗 ===== -->
+<div class="modal-mask" id="perm-mask">
+  <div class="modal">
+    <h3 id="perm-title" style="margin-bottom:10px;">权限申请</h3>
+    <p id="perm-desc" style="font-size:14px;color:var(--text-2);margin-bottom:20px;"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="permAnswer(false)">否</button>
+      <button class="btn btn-primary" onclick="permAnswer(true)">是</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 设备权限设置指引弹窗 ===== -->
+<div class="modal-mask" id="set-mask">
+  <div class="modal" style="max-width:600px;">
+    <h3 style="margin-bottom:8px;">设备权限设置指引</h3>
+    <div id="set-body" style="font-size:13.5px;color:var(--text-2);"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-primary" onclick="document.getElementById('set-mask').style.display='none'">我已开启，知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+ * 砺行 · 备考备赛平台  —— 核心逻辑（纯前端，可离线运行）
+ * ============================================================ */
+
+/* ---------- 0. 页面切换 ---------- */
+function goTab(name){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+name));
+  if(name==='home'){renderHistory();renderHomeTasks();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+
+/* ---------- 1. 备考中心：大纲解析 ---------- */
+const EXAM_TYPES=[
+  {keys:['研究生','考研','硕士','初试','复试'],name:'研究生入学考试'},
+  {keys:['高考','普通高等学校招生'],name:'高考'},
+  {keys:['中考','初中学业水平'],name:'中考'},
+  {keys:['公务员','行政职业能力','申论'],name:'公务员考试'},
+  {keys:['教师资格','教育知识与能力','综合素质'],name:'教师资格考试'},
+  {keys:['四六级','cet','大学英语四级','大学英语六级'],name:'大学英语四六级'},
+  {keys:['雅思','ielts'],name:'雅思考试'},
+  {keys:['托福','toefl'],name:'托福考试'},
+  {keys:['期末','期中','学业考试'],name:'校内期中期末考试'},
+  {keys:['专升本'],name:'专升本考试'},
+];
+const SUBJECTS=[
+  {keys:['高等数学','微积分','数学分析','线性代数','概率论','数学（一）','数学（二）','数学一','数学二','数一','数二'],name:'数学',tasks:['梳理公式定理体系，完成基础例题一轮','建立错题本，按题型归类二刷','近10年真题限时模考，查漏补缺']},
+  {keys:['英语','阅读','写作','翻译','听力','词汇','语法'],name:'英语',tasks:['每日背单词+精读1篇真题阅读','作文模板整理并每周仿写2篇','整套真题限时训练，复盘错题']},
+  {keys:['政治','马克思主义','毛概','思修','史纲','时政'],name:'政治',tasks:['通读教材/讲义，理解框架','刷选择题并整理高频考点','背诵分析题素材+时政冲刺']},
+  {keys:['物理','力学','电磁','热学','光学','量子'],name:'物理',tasks:['回归课本推导核心公式','按专题刷题并总结模型','真题模考+实验题专项']},
+  {keys:['化学','有机','无机','分析化学','物化'],name:'化学',tasks:['梳理反应方程式与原理','按章节刷题建错题本','真题限时训练']},
+  {keys:['计算机','数据结构','操作系统','计算机网络','组成原理','编程','算法'],name:'计算机',tasks:['过一遍核心概念与常考算法','手写代码练习+错题复盘','真题/模拟题限时训练']},
+  {keys:['语文','文言文','古诗','作文'],name:'语文',tasks:['积累实词虚词与素材','分题型专项训练','整卷限时模考']},
+  {keys:['专业课','管理学','经济学','法学','教育学','心理学','医学','护理','机械','电路','信号'],name:'专业课',tasks:['对照大纲通读教材划重点','整理笔记与思维导图','真题模考+高频考点背诵']},
+];
+const GENERIC_TASKS=['梳理考纲全部考点，标记薄弱章节','完成一轮基础知识复习','建立错题本并定期回顾','近5年真题限时模考','考前一周回归错题与核心公式'];
+
+const uploadZone=document.getElementById('upload-zone');
+const fileInput=document.getElementById('file-input');
+uploadZone.addEventListener('click',()=>fileInput.click());
+uploadZone.addEventListener('dragover',e=>{e.preventDefault();uploadZone.style.borderColor='var(--primary)';});
+uploadZone.addEventListener('dragleave',()=>uploadZone.style.borderColor='');
+uploadZone.addEventListener('drop',e=>{
+  e.preventDefault();uploadZone.style.borderColor='';
+  if(e.dataTransfer.files.length){handleFile(e.dataTransfer.files[0]);}
+});
+fileInput.addEventListener('change',()=>{if(fileInput.files.length)handleFile(fileInput.files[0]);});
+function handleFile(f){
+  document.getElementById('file-name').textContent='已选择文件：'+f.name;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    document.getElementById('outline-text').value=e.target.result.slice(0,20000);
+    document.getElementById('parse-status').textContent='文件内容已载入文本框，请点击「解析大纲并生成计划」。';
+  };
+  reader.readAsText(f,'utf-8');
+}
+
+document.getElementById('btn-parse').addEventListener('click',()=>{
+  const text=document.getElementById('outline-text').value.trim();
+  const dateStr=document.getElementById('exam-date').value;
+  const status=document.getElementById('parse-status');
+  if(!text){status.textContent='请先上传大纲文件或粘贴考试范围文字。';return;}
+  if(!dateStr){status.textContent='请选择考试日期，以便生成倒计时与阶段计划。';return;}
+  status.textContent='正在解析……';
+  setTimeout(()=>{buildPlan(text,new Date(dateStr+'T09:00:00'));status.textContent='解析完成！已生成专属备考方案。';},300);
+});
+
+function buildPlan(text,examDate){
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.max(1,Math.round((examDate-today)/86400000));
+  let examType='未识别（将按通用备考方案制定）';
+  for(const t of EXAM_TYPES){if(t.keys.some(k=>text.includes(k))){examType=t.name;break;}}
+  const found=SUBJECTS.filter(s=>s.keys.some(k=>text.toLowerCase().includes(k.toLowerCase())));
+  const subjects=found.length?found.map(s=>s.name):['综合科目'];
+  const tasks=found.length?found.flatMap(s=>s.tasks):GENERIC_TASKS.slice(0,3);
+  while(tasks.length<5)tasks.push(GENERIC_TASKS[tasks.length%GENERIC_TASKS.length]);
+
+  document.getElementById('parse-result').innerHTML=`
+    <p style="margin-bottom:8px;"><b>识别考试类型：</b>${examType}</p>
+    <p style="margin-bottom:8px;"><b>识别科目考点：</b>${subjects.map(s=>`<span class="tag">${s}</span>`).join('')}</p>
+    <p style="margin-bottom:8px;"><b>考试日期：</b>${examDate.toLocaleDateString('zh-CN')}</p>
+    <p class="muted">共识别 ${text.length} 字考纲内容，剩余备考时间 <b style="color:var(--accent);">${days} 天</b>。</p>
+    <div class="divider"></div>
+    <p class="muted">提示：正式版本可在此接入 NLP 服务对大纲做逐条考点抽取与难度分级。</p>`;
+
+  let split;
+  if(days>60)split=[.4,.35,.25];else if(days>30)split=[.3,.4,.3];else if(days>10)split=[.15,.45,.4];else split=[0,.3,.7];
+  const names=['基础阶段','强化阶段','冲刺阶段'];
+  const descs=[
+    '通读教材与考纲，建立知识框架，地毯式覆盖全部考点，标记薄弱环节。',
+    '分题型刷题+错题本复盘，把「会做但做错」的分数全部捞回来。',
+    '近5年真题全真限时模考，回归错题与核心公式/模板，调整作息与心态。'
+  ];
+  let planHtml='';
+  let cursor=0;
+  for(let i=0;i<3;i++){
+    const seg=Math.round(days*split[i]);
+    const start=new Date(today);start.setDate(start.getDate()+cursor);
+    const end=new Date(today);end.setDate(end.getDate()+cursor+Math.max(seg-1,0));
+    cursor+=seg;
+    planHtml+=`<div class="phase"><h4>${names[i]}（第 ${cursor-seg+1} – ${Math.max(cursor,1)} 天，约 ${seg} 天）</h4>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:4px;">${descs[i]}</p>
+      <ul>${tasks.slice(0,3+i).map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  }
+  document.getElementById('plan-out').innerHTML=planHtml||'<p class="muted">未能生成计划。</p>';
+
+  /* 每日清单 + 倒计时 */
+  const cd=document.getElementById('countdown'),cdl=document.getElementById('countdown-label');
+  cdl.style.display='block';
+  function tick(){
+    const now=new Date();
+    const diff=examDate-now;
+    if(diff<=0){cd.textContent='已开考';return;}
+    const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);
+    cd.textContent=d>0?`${d} 天 ${h} 时 ${m} 分`:`${h} 时 ${m} 分`;
+  }
+  tick();setInterval(tick,30000);
+
+  const daily=[
+    `【数学/主科】${tasks[0]||GENERIC_TASKS[0]}`,
+    `【刷题】${tasks[1]||GENERIC_TASKS[1]}`,
+    `【英语/背诵】${tasks[2]||GENERIC_TASKS[2]}`,
+    '【错题】整理并复习今日错题至少5道',
+    '【复盘】睡前10分钟回忆今日所学框架'
+  ];
+  const dateKey=dateStrKey(new Date());
+  saveTasks(dateKey,daily);
+  renderTasks(dateKey);renderHomeTasks();
+}
+function dateStrKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function saveTasks(key,tasks){
+  const store=JSON.parse(localStorage.getItem('daily_tasks')||'{}');
+  store[key]=tasks;localStorage.setItem('daily_tasks',JSON.stringify(store));
+}
+function getTasks(){return JSON.parse(localStorage.getItem('daily_tasks')||'{}');}
+function getDone(){return JSON.parse(localStorage.getItem('daily_done')||'{}');}
+function renderTasks(key){
+  const store=getTasks(),done=getDone();
+  const list=store[key]||[];
+  const el=document.getElementById('task-list');
+  if(!list.length){el.innerHTML='<p class="muted">生成计划后，这里会出现今天的复习任务。</p>';return;}
+  el.innerHTML=list.map((t,i)=>{
+    const id=key+'_'+i,ck=done[id]?'checked':'';
+    return `<label class="task-item ${done[id]?'done':''}"><input type="checkbox" ${ck} onchange="toggleTask('${id}')">${t}</label>`;
+  }).join('');
+}
+function toggleTask(id){
+  const done=getDone();done[id]=!done[id];localStorage.setItem('daily_done',JSON.stringify(done));
+  renderTasks(dateStrKey(new Date()));renderHomeTasks();
+}
+function renderHomeTasks(){
+  const key=dateStrKey(new Date());
+  const store=getTasks(),done=getDone();
+  const list=store[key]||[];
+  const el=document.getElementById('home-tasks');
+  if(!list.length){el.innerHTML='<p class="muted">尚未生成备考计划。</p>';return;}
+  const finished=list.filter((_,i)=>done[key+'_'+i]).length;
+  el.innerHTML=`<p class="muted" style="margin-bottom:8px;">今日已完成 ${finished}/${list.length} 项</p>`+
+    list.map((t,i)=>`<div class="task-item ${done[key+'_'+i]?'done':''}" style="cursor:default;"><input type="checkbox" ${done[key+'_'+i]?'checked':''} disabled>${t}</div>`).join('');
+}
+
+/* ---------- 2. 备赛中心：竞赛信息库 ---------- */
+const COMPETITIONS=[
+  {name:'全国大学生数学建模竞赛（高教社杯）',field:'数学建模',
+   time:'每年9月，2026年为9月10日18:00–9月13日20:00',enroll:'每年6–8月经学校/赛区报名，论文通过「全国大学生数学建模竞赛管理系统」(cumcm.cnki.net) 提交，官网 mcm.edu.cn',
+   prep:['组队：建模+编程+写作三人互补，4–6月先打美赛/校赛练手','7–8月暑期集训：历年真题至少完整做2套','赛前准备好论文模板与常用算法代码库（回归/优化/评价类）']},
+  {name:'美国大学生数学建模竞赛 MCM/ICM',field:'数学建模',
+   time:'每年1月下旬–2月初，96小时连续作答',enroll:'通过学校统一在官网 comap.com 报名注册，按队缴费',
+   prep:['寒假前完成1–2次全真96小时模拟','研究历年O奖论文的行文结构与图表规范','分工固化：有人专管建模、有人专管编程实现、有人专管英文写作']},
+  {name:'中国国际大学生创新大赛',field:'创新创业',
+   time:'校赛3–6月，省赛6–9月，国赛10月前后；2026年网报系统8月10日开放、9月25日12时截止',enroll:'全国大学生创业服务网 cy.ncss.cn 网上报名，校赛另按学校通知提交网评PPT',
+   prep:['打磨「真问题+真数据+真落地」三要素，讲好痛点故事','商业计划书+路演PPT迭代3版以上，找老师模拟路演','准备评委高频追问：盈利模式、竞品对比、技术壁垒']},
+  {name:'「挑战杯」课外学术科技作品竞赛',field:'科研创新',
+   time:'两年一届（奇数年国赛），校赛每年春季，2027年为国赛年',enroll:'经学校团委/教务处选拔推荐上报，按所在省份通知提交作品',
+   prep:['提前一年进实验室/课题组积累数据与成果','研究报告按学术论文规范撰写，查重与格式先行自检','准备作品展板与5分钟汇报，突出创新点与应用价值']},
+  {name:'ACM-ICPC / CCPC 程序设计竞赛',field:'程序设计',
+   time:'区域赛每年9–11月，现场赛5小时10–13题',enroll:'通过学校教练组队，在官方报名系统注册（一般每校名额有限，需校内选拔）',
+   prep:['每日刷题保持手感（Codeforces/洛谷），主攻图论+DP+数据结构','组队磨合：明确一血手/攻坚手/代码手角色，每月至少2场团队赛','整理常用模板：最短路、网络流、线段树、字符串']},
+  {name:'全国大学生电子设计竞赛',field:'电子信息',
+   time:'国赛每两年一届（奇数年），通常8月4天3夜；2027年为国赛年',enroll:'学校统一组织报名，按赛区分配参赛资格，官网 nuedc.xjtu.edu.cn',
+   prep:['把电源、信号、控制四类常见题型各做1–2套真题','备好常用模块：电源、放大、滤波、单片机最小系统','训练「第一夜定方案」的节奏管理，留出整晚调试时间']},
+  {name:'全国大学生英语竞赛 NECCS',field:'英语',
+   time:'初赛每年4月，决赛5月（以当年通知为准）',enroll:'学校教务处统一报名，初赛在校内举行',
+   prep:['刷近5年真题，适应题量大、时间紧的节奏','专项突破听力与IQ题，这两块是拉分点','整理作文万能句式与图表描述模板']},
+  {name:'「外研社·国才杯」全国英语系列赛',field:'英语·演讲',
+   time:'校赛每年9–10月，省赛10–11月，国赛12月（以当年通知为准）',enroll:'学校外语学院组织校赛选拔，晋级后由学校统一上报',
+   prep:['演讲稿按「故事开场+观点+升华」结构打磨，控制在3分钟内','每天对镜练习语音语调与肢体语言，录像复盘','准备即兴演讲题库，训练30秒列提纲能力']},
+];
+/* ---- 依据《2026年全省普通高校本专科生学科竞赛省级赛事目录》扩充的50项赛事 ---- */
+const COMP_EXTRA=[
+  // [名称, 学科方向, 赛事类别, 是否全国性赛事(※)]
+  ['江苏大学生创新大赛','创新创业','上级部门组织',true],
+  ['"挑战杯"中国大学生创业计划竞赛江苏省选拔赛','创新创业','上级部门组织',true],
+  ['"挑战杯"全国大学生课外学术科技作品竞赛江苏省选拔赛','科研创新','上级部门组织',true],
+  ['江苏省大学生职业规划大赛','生涯规划','上级部门组织',false],
+  ['全国青年科普创新实验暨作品大赛江苏赛区','科普创新','上级部门组织',false],
+  ['江苏省职业院校技能大赛（高职）','职业技能','上级部门组织',true],
+  ['江苏技能状元大赛（学生组）','职业技能','上级部门组织',false],
+  ['全省学生"学宪法讲宪法"活动省级决赛','法治素养','上级部门组织',false],
+  ['江苏省大学生安全知识竞赛','安全知识','上级部门组织',false],
+  ['江苏省大学生知识产权赛事','知识产权','上级部门组织',false],
+  ['"领航杯"江苏省大学生数字素养与技能大赛','数字素养','上级部门组织',false],
+  ['江苏省密码行业职业技能竞赛','信息安全','上级部门组织',false],
+  ['"江苏工匠"岗位练兵职业技能竞赛活动（职业院校）','职业技能','上级部门组织',false],
+  ['江苏省大学生艺术展演','艺术','上级部门组织',false],
+  ['江苏省高校设计作品展','设计','上级部门组织',false],
+  ['全国大学生文化旅游与会展竞赛江苏省省赛','文旅会展','省级赛事认可',true],
+  ['"学创杯"全国大学生创业综合模拟大赛江苏省选拔赛','创新创业','省级赛事认可',true],
+  ['江苏省高校企业竞争模拟大赛','经管决策','省级赛事认可',true],
+  ['江苏省大学生工程管理创新、创业与实践竞赛','工程管理','省级赛事认可',false],
+  ['江苏省大学生创新体验竞赛','创新体验','省级赛事认可',false],
+  ['全国本科院校税收风险管控案例大赛江苏省分区赛','财税','省级赛事认可',true],
+  ['"科云杯"江苏省大学生财会职业能力大赛','财会','省级赛事认可',true],
+  ['江苏省高校经济决策虚仿实验大赛','经济决策','省级赛事认可',false],
+  ['全国高等院校财务数智化大赛（财务大数据分析赛项）江苏省赛','财务大数据','省级赛事认可',false],
+  ['全国高等院校数智化企业经营沙盘大赛江苏省选拔赛','企业经营','省级赛事认可',false],
+  ['江苏省大学生财务决策大赛','财务决策','省级赛事认可',false],
+  ['全国大学生审计精英挑战赛','审计','省级赛事认可',false],
+  ['江苏省普通高校本专科生跨境电子商务技能竞赛','电子商务','省级赛事认可',false],
+  ['江苏省"精创教育杯"大学生人力资源管理技能挑战赛','人力资源','省级赛事认可',false],
+  ['江苏省高校"丝路电商"创新挑战赛','电子商务','省级赛事认可',false],
+  ['江苏省大学生企业数字化管理创新大赛','数字化管理','省级赛事认可',true],
+  ['全国大学生数字贸易综合能力大赛江苏赛区选拔赛','数字贸易','省级赛事认可',false],
+  ['周培源大学生力学竞赛（江苏赛区）暨江苏省大学生力学竞赛','力学','省级赛事认可',true],
+  ['江苏省大学生先进成图技术与产品信息建模（BIM）创新大赛暨全国大学生先进成图技术与产品信息建模创新大赛预选赛','BIM建模','省级赛事认可',true],
+  ['江苏省大学生电子设计竞赛','电子信息','省级赛事认可',true],
+  ['全国大学生嵌入式芯片与系统设计竞赛东部赛区复赛','嵌入式芯片','省级赛事认可',false],
+  ['江苏省大学生土木工程结构创新竞赛暨全国大学生结构设计竞赛江苏省选拔赛','土木工程','省级赛事认可',true],
+  ['江苏省大学生化工设计竞赛暨全国大学生化工设计竞赛江苏赛区预选赛','化工设计','省级赛事认可',true],
+  ['江苏省大学生节能减排社会实践与科技竞赛','节能减排','省级赛事认可',true],
+  ['全国三维数字化创新设计大赛江苏赛区','数字化设计','省级赛事认可',true],
+  ['江苏省大学生机械创新设计大赛暨全国大学生机械创新设计大赛江苏赛区预赛','机械创新','省级赛事认可',true],
+  ['全国大学生船舶能源与动力创新大赛','船舶能源','省级赛事认可',false],
+  ['江苏省大学生测绘学科创新创业智能大赛','测绘地理','省级赛事认可',false],
+  ['华东区大学生CAD应用技能竞赛','CAD应用','省级赛事认可',false],
+  ['江苏省大学生工业设计大赛暨全国大学生工业设计大赛江苏赛区竞赛','工业设计','省级赛事认可',false],
+  ['江苏省高校BIM装配式大赛','BIM装配','省级赛事认可',false],
+  ['江苏省大学生水创意设计大赛','水利设计','省级赛事认可',false],
+  ['江苏省大学生化学化工实验竞赛','化学实验','省级赛事认可',false],
+  ['江苏大学生交通科技大赛','交通工程','省级赛事认可',false],
+  ['江苏省高校大学生物理与实验科技作品创新竞赛','物理实验','省级赛事认可',false],
+];
+const COMP_OVERRIDES={
+  '江苏省大学生电子设计竞赛':{time:'国赛年（奇数年）8月，4天3夜；省赛日程以赛区组委会通知为准',enroll:'经学校统一报名，由全国大学生电子设计竞赛江苏赛区组织委员会安排，关注校教务处通知',prep:['按电源/信号/控制题型分类刷历年真题','备好常用模块：电源、放大、滤波、单片机最小系统','训练「第一夜定方案」的节奏，留出整夜调试时间']},
+  '江苏省大学生职业规划大赛':{time:'校赛通常每年春季，省赛以省教育厅通知为准',prep:['完成职业测评并撰写生涯规划书','制作路演PPT并反复演练陈述','准备评委追问：目标岗位认知、行动计划可行性']},
+  '周培源大学生力学竞赛（江苏赛区）暨江苏省大学生力学竞赛':{time:'全国赛通常两年一届，省赛随赛区通知',enroll:'经学校统一报名，关注江苏省大学生力学竞赛组委会与校教务通知',prep:['系统复习理论力学与材料力学核心章节','刷历年真题，限时训练计算速度','整理常用公式与错题本']},
+};
+/* ---- 依据《江苏师范大学科文学院学生学科竞赛等级认定目录名单（2026年）》扩充的51项赛事 ---- */
+const COMP_SCHOOL2026=[
+  // [名称, 学科方向, 赛事类别(null=全国赛事), 是否全国性赛事(※), 认定等级]
+  ['中国青年志愿服务项目大赛','志愿服务',null,false,'A类'],
+  ['全国大学生广告艺术大赛','广告设计',null,true,'B类'],
+  ['全国大学生智能汽车竞赛','智能汽车',null,true,'B类'],
+  ['全国大学生电子商务"创新、创意及创业"挑战赛','电子商务',null,true,'B类'],
+  ['中国大学生工程实践与创新能力大赛','工程实践',null,true,'B类'],
+  ['全国大学生物流设计大赛','物流设计',null,true,'B类'],
+  ['两岸新锐设计竞赛·华灿奖','设计',null,true,'B类'],
+  ['全国大学生机器人大赛（RoboMaster、RoboCon）','机器人',null,true,'B类'],
+  ['全国大学生市场调查与分析大赛','市场调查',null,true,'B类'],
+  ['"西门子杯"中国智能制造挑战赛','智能制造',null,true,'C类'],
+  ['中国大学生服务外包创新创业大赛','服务外包',null,true,'C类'],
+  ['中国大学生计算机设计大赛','计算机设计',null,true,'C类'],
+  ['中国高校计算机大赛（大数据挑战赛、团体程序设计天梯赛、移动应用创新赛、网络技术挑战赛、人工智能创意赛）','程序设计',null,true,'C类'],
+  ['蓝桥杯全国软件和信息技术专业人才大赛','程序设计',null,true,'C类'],
+  ['米兰设计周——中国高校设计学科师生优秀作品展','设计',null,true,'C类'],
+  ['全国大学生光电设计竞赛','光电技术',null,true,'C类'],
+  ['全国大学生集成电路创新创业大赛','集成电路',null,true,'C类'],
+  ['全国大学生金相技能大赛','材料技能',null,true,'C类'],
+  ['全国大学生信息安全竞赛','信息安全',null,true,'C类'],
+  ['未来设计师·全国高校数字艺术设计大赛','数字艺术',null,true,'C类'],
+  ['中国大学生机械工程创新创意大赛','机械工程',null,true,'C类'],
+  ['中国机器人大赛暨 RoboCup 机器人世界杯中国赛','机器人',null,true,'C类'],
+  ['"中国软件杯"大学生软件设计大赛','软件设计',null,true,'C类'],
+  ['中美青年创客大赛','创客创新',null,true,'C类'],
+  ['睿抗机器人开发者大赛（RAICOM）','机器人',null,true,'C类'],
+  ['"大唐杯"全国大学生新一代信息通信技术大赛','信息通信',null,true,'C类'],
+  ['华为 ICT 大赛','信息通信',null,true,'C类'],
+  ['全国高校 BIM 毕业设计创新大赛','BIM建模',null,true,'C类'],
+  ['全国高校商业精英挑战赛（品牌策划竞赛、会展专业创新创业实践竞赛、国际贸易竞赛、创新创业竞赛、会计与商业管理案例竞赛）','商科综合',null,true,'C类'],
+  ['中国高校智能机器人创意大赛','机器人',null,true,'C类'],
+  ['中国好创意暨全国数字艺术设计大赛','数字艺术',null,true,'C类'],
+  ['中国机器人及人工智能大赛','人工智能',null,true,'C类'],
+  ['"21 世纪杯"全国英语演讲比赛','英语演讲',null,true,'C类'],
+  ['iCAN 大学生创新创业大赛','创新创业',null,true,'C类'],
+  ['"工行杯"全国大学生金融科技创新大赛','金融科技',null,true,'C类'],
+  ['中华经典诵写讲大赛','语言文化',null,true,'C类'],
+  ['"外教社杯"全国高校学生跨文化能力大赛','跨文化',null,true,'C类'],
+  ['百度之星·程序设计大赛','程序设计',null,true,'C类'],
+  ['全国大学生计算机系统能力大赛','计算机系统',null,true,'C类'],
+  ['全国大学生物联网设计竞赛','物联网',null,true,'C类'],
+  ['全国大学生信息安全与对抗技术竞赛','信息安全',null,true,'C类'],
+  ['全国大学生统计建模大赛','统计建模',null,true,'C类'],
+  ['全国大学生能源经济学术创意大赛','能源经济',null,true,'C类'],
+  ['全国大学生数字媒体科技作品及创意竞赛','数字媒体',null,true,'C类'],
+  ['全球校园人工智能算法精英大赛','人工智能',null,true,'C类'],
+  ['国际大学生智能农业装备创新大赛','农业装备',null,true,'C类'],
+  ['一带一路暨金砖国家技能发展与技术创新大赛','技能创新',null,true,'C类'],
+  ['中国校园戏剧节比赛','戏剧艺术',null,false,'C类'],
+  ['全国工业和信息化技术技能大赛','信息技术',null,true,'C类'],
+  ['江苏大学生读书文化节相关活动（书评大赛、"云诵读"）','阅读文化','省级赛事认可',false,'C类'],
+  ['江苏省大学生人工智能艺术创作大赛','AI艺术','省级赛事认可',false,'C类'],
+];
+const COMP_SCHOOL2026_OVERRIDES={
+  '蓝桥杯全国软件和信息技术专业人才大赛':{time:'省赛每年3–4月，全国总决赛5–6月（软件类/电子类分赛道，以当年通知为准）',enroll:'经学校统一组织在蓝桥杯大赛官网（dasai.lanqiao.cn）报名，按赛项缴费',prep:['刷蓝桥杯历年真题与官方题库，主攻算法与编程基础','按个人赛节奏训练4小时连续编码能力','提前确定C/C++、Java或Python组别并针对性准备']},
+  '华为 ICT 大赛':{time:'每年9–11月为中国区报名与初赛，次年区域赛与全球总决赛（以华为官网通知为准）',enroll:'通过华为人才在线官网注册报名，关注学校华为ICT学院/教务处通知',prep:['按网络/云/计算/AI赛道学习华为HCIA–HCIP课程','完成华为在线实验与模拟赛题','组建3人团队并明确赛道分工']},
+  '"西门子杯"中国智能制造挑战赛':{time:'每年3–5月报名，6–7月分赛区初赛，8月全国总决赛（以官网通知为准）',enroll:'经学校统一组织在"西门子杯"中国智能制造挑战赛官网报名，关注教务处/学院通知',prep:['按赛项研读赛题说明，明确控制对象与工艺要求','熟悉西门子TIA Portal与PLC编程环境','用往年样题完成全流程演练，训练工程文档撰写']},
+  '中国大学生计算机设计大赛':{time:'校赛每年12月–次年3月，省赛4–5月，国赛7–8月（以组委会通知为准）',enroll:'经学校统一选拔推荐，按省赛/国赛官网要求提交作品',prep:['按软件应用/微课/数媒等类别选题，提前半年启动开发','研究往届获奖作品的选题方向与完成度','同步准备作品文档、演示视频与答辩材料']},
+  '全国大学生广告艺术大赛':{time:'每年1–2月发布命题，3–6月作品征集与提交，8–9月全国总评审',enroll:'经学校统一组织，通过大广赛官网在线提交作品',prep:['研读当届命题策略单，选定品牌与参赛类别','组队分工：策划+文案+设计/拍摄','参考往届获奖作品打磨创意与执行细节']},
+  '全国大学生智能汽车竞赛':{time:'每年3–6月分赛区选拔，7–8月全国总决赛（以组委会通知为准）',enroll:'经学校统一报名，按赛区要求提交技术报告与参赛信息',prep:['搭建车模硬件平台，完成传感器选型与调试','主攻循迹与路径规划等控制算法','按组别研究往届获奖方案并迭代优化']},
+  '全国大学生电子商务"创新、创意及创业"挑战赛':{time:'校赛每年10月–次年3月，省赛4–6月，全国总决赛7–8月',enroll:'经学校统一组织，通过三创赛官网报名并提交项目材料',prep:['打磨「创新+创意+创业」项目，突出落地可行性','商业计划书与路演PPT至少迭代3版','准备用户调研与运营数据等佐证材料']},
+  '全国大学生机器人大赛（RoboMaster、RoboCon）':{time:'RoboMaster每年5–8月分区赛与总决赛；RoboCon每年6–7月（以组委会通知为准）',enroll:'经学校机器人战队/学院统一组织报名',prep:['加入校机器人队，按机械/电控/视觉/算法分工','全年长期备赛，持续迭代机器人方案','研究往届比赛录像与最新赛季规则变化']},
+  '全国大学生市场调查与分析大赛':{time:'校赛每年9–11月，省赛12月–次年3月，全国总决赛4–5月',enroll:'经学校统一组织，通过大赛官网报名并提交调查报告',prep:['学习抽样设计与问卷设计方法','掌握SPSS/R等数据分析工具','研读往届获奖报告的框架与图表规范']},
+  '中国大学生工程实践与创新能力大赛':{time:'校赛每年秋季，省赛与全国总决赛按两年一届周期推进（以组委会通知为准）',enroll:'经学校工程训练中心统一组织选拔推荐',prep:['按赛项组队训练，强化动手实践与工艺设计能力','研读竞赛规则与评分细则，对标训练','利用校内工程训练条件完成样机迭代']},
+  '"21 世纪杯"全国英语演讲比赛':{time:'校赛每年10–12月，地区决赛次年1–3月，全国总决赛3–4月（以组委会通知为准）',enroll:'经学校外语学院组织校赛选拔，晋级后由学校统一上报',prep:['按「故事开场+观点+升华」结构打磨定题演讲稿','每天对镜练习语音语调与肢体语言并录像复盘','准备即兴演讲话题库，训练快速列提纲能力']},
+  '百度之星·程序设计大赛':{time:'每年5–9月初赛、复赛与决赛（线上为主，以官网通知为准）',enroll:'通过百度之星官网（astar.baidu.com）个人注册报名',prep:['在Codeforces/洛谷等平台保持刷题手感','主攻动态规划、图论与数据结构高频考点','参加线上模拟赛适应比赛节奏']},
+};
+const GENERIC_ENROLL='经所在高校统一组织报名，关注学校教务处/学院发布的选拔与报名通知';
+const GENERIC_PREP=['研读往届赛题与获奖作品，明确评审标准与评分维度','组队并明确分工，制定每周集训计划','留意校内选拔时间，提前准备报名与作品材料'];
+COMP_EXTRA.forEach(e=>{
+  const o=COMP_OVERRIDES[e[0]]||{};
+  COMPETITIONS.push({name:e[0],field:e[1],cat:e[2],star:e[3],
+    time:o.time||'2026年度赛事，具体日程以主办方最新通知为准',
+    enroll:o.enroll||GENERIC_ENROLL,
+    prep:o.prep||GENERIC_PREP
+  });
+});
+COMP_SCHOOL2026.forEach(e=>{
+  const o=COMP_SCHOOL2026_OVERRIDES[e[0]]||{};
+  const item={name:e[0],field:e[1],star:e[3],level:e[4],
+    time:o.time||'2026年度赛事，具体日程以主办方最新通知为准',
+    enroll:o.enroll||GENERIC_ENROLL,
+    prep:o.prep||GENERIC_PREP
+  };
+  if(e[2]!==null)item.cat=e[2];
+  COMPETITIONS.push(item);
+});
+let compCat='全部';
+function setCompCat(c){compCat=c;
+  document.querySelectorAll('.cat-chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));
+  renderComps();
+}
+function renderComps(){
+  const kw=(document.getElementById('comp-search').value||'').trim().toLowerCase();
+  const list=COMPETITIONS.filter(c=>(compCat==='全部'||c.cat===compCat)&&(!kw||c.name.toLowerCase().includes(kw)||c.field.toLowerCase().includes(kw)||(c.cat||'').includes(kw)));
+  if(!list.length){document.getElementById('comp-grid').innerHTML='<p class="muted">没有匹配的竞赛，换个关键词或分类试试。</p>';return;}
+  document.getElementById('comp-grid').innerHTML=`<p class="muted" style="grid-column:1/-1;margin-bottom:-4px;">共收录 ${COMPETITIONS.length} 项赛事，当前筛选出 ${list.length} 项</p>`+list.map(c=>`
+    <div class="comp-card">
+      <div class="comp-head"><h4>${c.name}${c.star?'<span class="tag orange" style="margin-left:4px;">全国性赛事</span>':''}</h4><span class="field">${c.field}</span></div>
+      <div>${c.cat?`<span class="tag green">${c.cat}</span>`:'<span class="tag green">全国赛事</span>'}${c.level?`<span class="tag">校认定·${c.level}</span>`:''}</div>
+      <div class="kv"><b>赛程</b><span>${c.time}</span></div>
+      <div class="kv"><b>报名/提交</b><span>${c.enroll}</span></div>
+      <b style="font-size:12.5px;color:var(--text-2);margin-top:2px;">备赛方案</b>
+      <ol>${c.prep.map(p=>`<li>${p}</li>`).join('')}</ol>
+    </div>`).join('');
+}
+document.getElementById('comp-search').addEventListener('input',renderComps);
+renderComps();
+
+/* ---------- 3. 面试模拟引擎（通用，升学/求职 + 竞赛答辩复用） ---------- */
+/* ---------- 3a. 作答模式 / 设备权限 / 录制（面试模拟与竞赛答辩共用） ---------- */
+let ivMode='text',ciMode='text';
+function setModeUI(prefix,m){
+  document.querySelectorAll('.'+prefix+'-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+}
+const AV={iv:{stream:null,kind:null},ci:{stream:null,kind:null}};
+function stopAV(key){
+  const s=AV[key];
+  if(s.stream){s.stream.getTracks().forEach(t=>t.stop());s.stream=null;s.kind=null;}
+}
+const PERM_TEXT={
+  voice:{title:'麦克风权限申请',desc:'语音作答模式需要调用您的麦克风进行作答录制，模拟结束后可在报告中回放与下载录音。是否授权？'},
+  video:{title:'摄像头与麦克风权限申请',desc:'视频作答模式需要同时调用您的摄像头与麦克风进行作答录制，模拟结束后可在报告中回放与下载录像。是否授权？'}
+};
+let permResolve=null;
+function requestPerm(kind){
+  return new Promise(res=>{
+    permResolve=res;
+    document.getElementById('perm-title').textContent=PERM_TEXT[kind].title;
+    document.getElementById('perm-desc').textContent=PERM_TEXT[kind].desc;
+    document.getElementById('perm-mask').style.display='flex';
+  });
+}
+function permAnswer(yes){
+  document.getElementById('perm-mask').style.display='none';
+  const r=permResolve;permResolve=null;if(r)r(yes);
+}
+function showSettingsGuide(kind){
+  const dev=kind==='video'?'摄像头与麦克风':'麦克风';
+  document.getElementById('set-body').innerHTML=
+    '<p style="margin-bottom:10px;">若刚才未弹出授权窗口，或授权后设备仍不可用，请按以下步骤检查 <b>'+dev+'</b> 权限：</p>'+
+    '<ol style="margin-left:18px;line-height:1.9;">'+
+    '<li><b>Chrome / Edge：</b>点击地址栏左侧「锁形图标」→ 网站设置 → 将 '+dev+' 权限设为「允许」，刷新本页后重试。</li>'+
+    '<li><b>Windows 10/11：</b>设置 → 隐私和安全性 → '+(kind==='video'?'相机 / 麦克风':'麦克风')+' → 打开「允许应用访问」开关，并确认浏览器为「开」。</li>'+
+    '<li><b>macOS：</b>系统设置 → 隐私与安全性 → '+(kind==='video'?'相机 / 麦克风':'麦克风')+' → 勾选所用浏览器；若已勾选仍无效，取消后重新勾选。</li>'+
+    '<li><b>其他：</b>检查杀毒软件或单位策略是否拦截设备调用；笔记本注意摄像头物理开关。</li>'+
+    '</ol>'+
+    '<p style="margin-top:8px;">设置完成后，重新点击「语音 / 视频模式」即可再次发起授权。</p>';
+  document.getElementById('set-mask').style.display='flex';
+}
+async function enableAV(key,kind){
+  if(AV[key].stream&&AV[key].kind===kind)return true;
+  stopAV(key);
+  try{
+    AV[key].stream=await navigator.mediaDevices.getUserMedia(kind==='video'?{audio:true,video:{width:640,height:480}}:{audio:true});
+    AV[key].kind=kind;return true;
+  }catch(e){
+    showSettingsGuide(kind);
+    return false;
+  }
+}
+function setPreview(key,show){
+  const pv=document.getElementById(key==='iv'?'iv-preview':'ci-preview');
+  if(!pv)return;
+  if(show&&AV[key].stream){pv.srcObject=AV[key].stream;pv.style.display='block';}
+  else{pv.style.display='none';pv.srcObject=null;}
+}
+async function setIvMode(m){
+  if(ivMode===m)return;
+  if(m==='text'){ivMode='text';setModeUI('iv','text');stopAV('iv');setPreview('iv',false);return;}
+  const yes=await requestPerm(m);
+  if(!yes){ivMode='text';setModeUI('iv','text');return;}            /* 用户拒绝 → 回退文字模式 */
+  const ok=await enableAV('iv',m);
+  ivMode=ok?m:'text';setModeUI('iv',ivMode);
+  setPreview('iv',ok&&m==='video');
+}
+async function setCIMode(m){
+  if(ciMode===m)return;
+  if(m==='text'){ciMode='text';setModeUI('ci','text');stopAV('ci');setPreview('ci',false);return;}
+  const yes=await requestPerm(m);
+  if(!yes){ciMode='text';setModeUI('ci','text');return;}
+  const ok=await enableAV('ci',m);
+  ciMode=ok?m:'text';setModeUI('ci',ciMode);
+  setPreview('ci',ok&&m==='video');
+}
+const MODE_NAMES={text:'文字模式',voice:'语音模式',video:'视频模式'};
+
+const QUESTION_BANKS={
+  iv:{
+    kaoyan:[
+      '请用两分钟做一下自我介绍，并说明为什么报考本专业。',
+      '本科期间最有成就感的一门课程/项目是什么？你具体负责了什么？',
+      '你读过哪些本专业领域的文献或著作？谈谈你的理解。',
+      '如果你的研究设想与导师方向不一致，你会怎么处理？',
+      '研究生三年的规划是什么？毕业后想从事什么方向？',
+      '本科成绩中有没有哪门课明显偏弱？原因是什么，如何弥补？'
+    ],
+    gongwuyuan:[
+      '请做一个简短的自我介绍，突出你与报考岗位的匹配点。',
+      '领导交给你一项紧急任务，但你手中还有没完成的工作，怎么办？',
+      '同事在公开场合质疑你的工作方案，你如何应对？',
+      '如何看待「年轻人要多干多学」这句话？结合报考岗位谈谈。',
+      '如果这次没有考上，你的打算是什么？'
+    ],
+    jiaozi:[
+      '请做一个1分钟的教师岗位自我介绍。',
+      '课堂上突然有学生起哄顶撞你，你会怎么处理？',
+      '如何理解「教书育人」？请结合所报学段谈谈。',
+      '试讲一个你报考学科的知识点（用3分钟讲清楚一个概念）。',
+      '家长质疑你的教学方式并投诉到学校，你怎么办？'
+    ],
+    baoyan:[
+      '请介绍你的专业排名与科研经历，以及最具代表性的一项成果。',
+      '为什么选择我们学校/实验室？有没有联系导师？',
+      '你在团队项目中遇到过什么分歧？最后如何解决的？',
+      '你未来的研究方向是什么？读过我们学院哪位老师的论文？',
+      '如果夏令营没有拿到优营，你后续有什么打算？'
+    ],
+    liuxue:[
+      'Tell me about yourself and why you want to study in our program.',
+      'What is your biggest academic achievement so far?',
+      'What are your strengths and weaknesses?',
+      'Why this university? What do you know about our program?',
+      'What are your career goals after graduation?'
+    ]
+  },
+  ci:{
+    chuangxin:[
+      '你们的项目解决了什么真实痛点？现有市场规模有多大，数据从哪里来？',
+      '同赛道已有竞品，你们的壁垒是什么？别人为什么不能快速复制？',
+      '盈利模式是什么？目前有没有真实营收或意向订单？',
+      '团队成员如何分工？如果核心成员离开项目还能继续吗？',
+      '项目里哪些技术是自主的？有没有知识产权（专利/软著）？',
+      '如果只能保留项目的一个功能，你保留哪个？为什么？'
+    ],
+    shumo:[
+      '请用3分钟概述你们的论文：问题、模型、结论分别是什么？',
+      '你们的模型做了哪些假设？这些假设在什么情况下会失效？',
+      '为什么选这个算法而不是更简单的替代方案？对比过误差吗？',
+      '灵敏度/稳健性分析是怎么做的？结果说明了什么？',
+      '三个人具体怎么分工的？代码和写作分别由谁负责？'
+    ],
+    keyan:[
+      '这个课题的创新点具体是什么？与已有研究的区别在哪里？',
+      '你的实验数据量有多大？样本是否具有代表性？',
+      '研究过程中最大的困难是什么？你是如何克服的？',
+      '如果继续深入研究，下一步计划是什么？',
+      '项目经费和实验条件是怎么保障的？'
+    ],
+    yuyan:[
+      '请进行30秒定题演讲：The power of persistence.',
+      '如果你的观点被评委当场反驳，你会如何回应？请现场演示。',
+      '谈谈人工智能时代外语学习的价值。',
+      '讲述一次你克服挫折的经历，以及它带给你的成长。'
+    ]
+  }
+};
+
+function makeMockEngine(cfg){
+  /* cfg: {bank, qEl,qnoEl,timerEl,answerEl,reportEl,typeSel,btnStart,btnEnd,btnBegin,btnSubmit,btnSkip,progEl,avgDurEl,avgScoreEl,label,avKey,previewEl,recEl} */
+  let session=null,tick=null,startTs=0,mediaRec=null,recChunks=[];
+  const $=id=>document.getElementById(id);
+  const fmt=s=>{const m=String(Math.floor(s/60)).padStart(2,'0'),ss=String(Math.floor(s%60)).padStart(2,'0');return m+':'+ss;};
+  const curMode=()=>cfg.avKey==='iv'?ivMode:ciMode;
+
+  /* ---- MediaRecorder 录制 ---- */
+  function startRec(){
+    const st=AV[cfg.avKey].stream;
+    if(!st||typeof MediaRecorder==='undefined')return;
+    recChunks=[];
+    const isVideo=session.startMode==='video';
+    let mime=isVideo?'video/webm;codecs=vp8,opus':'audio/webm';
+    if(!MediaRecorder.isTypeSupported(mime))mime=isVideo?'video/webm':'audio/webm';
+    try{mediaRec=new MediaRecorder(st,{mimeType:mime});}
+    catch(e){try{mediaRec=new MediaRecorder(st);}catch(e2){mediaRec=null;return;}}
+    mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
+    mediaRec.start(1000);
+    if(cfg.recEl)$(cfg.recEl).style.display='block';
+  }
+  function stopRec(){
+    return new Promise(res=>{
+      if(!mediaRec||mediaRec.state==='inactive'){mediaRec=null;res(null);return;}
+      mediaRec.onstop=()=>{
+        const blob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});
+        mediaRec=null;res(blob);
+      };
+      mediaRec.stop();
+    });
+  }
+
+  async function start(){
+    const type=$(cfg.typeSel).value;
+    const bank=cfg.bank(type);
+    /* 语音/视频模式：设备校验，失败自动回退文字模式 */
+    let mode=curMode();
+    if(mode!=='text'){
+      const ok=AV[cfg.avKey].stream?true:await enableAV(cfg.avKey,mode);
+      if(!ok){
+        if(cfg.avKey==='iv'){ivMode='text';setModeUI('iv','text');}else{ciMode='text';setModeUI('ci','text');}
+        mode='text';
+      }else{
+        setPreview(cfg.avKey,mode==='video');
+      }
+    }
+    session={type,questions:bank.slice(),idx:0,records:[],mode:cfg.label,startMode:mode};
+    $(cfg.reportEl).innerHTML='<p class="muted">面试进行中……每提交一题即时评估。</p>';
+    $(cfg.btnStart).disabled=true;$(cfg.btnEnd).disabled=false;
+    $(cfg.answerEl).disabled=false;$(cfg.btnBegin).disabled=false;
+    if(mode!=='text')startRec();
+    nextQuestion();
+  }
+  function nextQuestion(){
+    if(!session||session.idx>=session.questions.length){finish();return;}
+    $(cfg.qEl).innerHTML=session.questions[session.idx]+`<span class="q-no">${session.idx+1} / ${session.questions.length}</span>`;
+    $(cfg.qnoEl).textContent='';
+    $(cfg.answerEl).value='';
+    $(cfg.btnBegin).disabled=false;$(cfg.btnSubmit).disabled=true;$(cfg.btnSkip).disabled=false;
+    updateStats();
+  }
+  function begin(){
+    startTs=Date.now();
+    $(cfg.btnBegin).disabled=true;$(cfg.btnSubmit).disabled=false;
+    clearInterval(tick);
+    tick=setInterval(()=>{
+      const s=(Date.now()-startTs)/1000;
+      const t=$(cfg.timerEl);t.textContent=fmt(s);t.classList.toggle('warn',s>150);
+    },200);
+  }
+  function analyze(text,dur){
+    const len=text.replace(/\s/g,'').length;
+    const markers=['首先','其次','再次','最后','第一','第二','第三','综上','因此','总的来说','总结','所以'];
+    const hits=markers.filter(m=>text.includes(m)).length;
+    let score=100;const tips=[];
+    if(len<40){score-=30;tips.push('内容单薄：回答不足40字，面试官无法判断你的真实水平，建议补充「观点+论据+例子」三层内容。');}
+    else if(len<100){score-=12;tips.push('内容略单薄：可再补充一个具体事例或数据，让回答更有说服力。');}
+    if(hits===0){score-=20;tips.push('条理欠佳：未使用「首先/其次/最后」等结构词，建议用2–3个分论点组织回答，主考人会更容易跟上你的思路。');}
+    else if(hits>=2){score+=5;tips.push('结构清晰：使用了'+hits+'处逻辑衔接词，继续保持。');}
+    if(dur<15&&len>0){score-=15;tips.push('反应过快：作答不足15秒，像是未经思考的应付式回答；建议用3–5秒列提纲再开口。');}
+    if(dur>240){score-=8;tips.push('用时偏长：单题超过4分钟容易显得啰嗦，练习把核心观点压缩在2分钟以内。');}
+    if(/不会|不知道|不清楚|没想过/.test(text)&&len<60){score-=15;tips.push('回避问题：直接说「不会」是大忌，更好的策略是「先拆解问题→说出相关思路→承认边界并表达学习意愿」。');}
+    if(len>=150&&hits>=1&&dur>=20&&dur<=240){tips.push('表现良好：内容、结构、节奏都在合理区间，注意保持眼神交流与语速平稳。');}
+    return {score:Math.max(5,Math.min(100,score)),len,dur,tips};
+  }
+  function submit(skipped){
+    if(!session)return;
+    clearInterval(tick);
+    const dur=skipped?0:(Date.now()-startTs)/1000;
+    const text=skipped?'':$(cfg.answerEl).value.trim();
+    const r=analyze(text,dur);
+    session.records.push({q:session.questions[session.idx],dur,text,r,skipped});
+    renderRecord(session.records[session.records.length-1],session.records.length);
+    session.idx++;
+    updateStats();
+    if(session.idx>=session.questions.length)finish();else nextQuestion();
+  }
+  function renderRecord(rec,n){
+    const sc=rec.r.score;
+    const cls=sc>=80?'score-good':sc>=60?'score-mid':'score-bad';
+    const durTxt=rec.skipped?'跳过':rec.r.dur.toFixed(1)+' 秒';
+    const row=`<tr>
+      <td style="width:44%;">${n}. ${rec.q.slice(0,38)}${rec.q.length>38?'…':''}</td>
+      <td>${durTxt}</td><td>${rec.skipped?'--':rec.r.len+' 字'}</td>
+      <td><span class="score-badge ${cls}">${rec.skipped?'--':sc+' 分'}</span></td>
+      <td>${rec.skipped?'<span class="muted">本题跳过</span>':rec.r.tips.map(t=>'<div style="margin-bottom:4px;">· '+t+'</div>').join('')}</td>
+    </tr>`;
+    let table=$(cfg.reportEl).querySelector('table');
+    if(!table){
+      $(cfg.reportEl).innerHTML=`<table><thead><tr><th>题目</th><th>用时</th><th>字数</th><th>评分</th><th>改进建议</th></tr></thead><tbody></tbody></table><div id="${cfg.reportEl}-summary"></div>`;
+      table=$(cfg.reportEl).querySelector('table');
+    }
+    table.querySelector('tbody').insertAdjacentHTML('beforeend',row);
+  }
+  function updateStats(){
+    if(!session)return;
+    const rs=session.records.filter(r=>!r.skipped);
+    $(cfg.progEl).textContent=session.records.length+'/'+session.questions.length;
+    $(cfg.avgDurEl).textContent=rs.length?(rs.reduce((a,b)=>a+b.r.dur,0)/rs.length).toFixed(1)+'s':'--';
+    $(cfg.avgScoreEl).textContent=rs.length?Math.round(rs.reduce((a,b)=>a+b.r.score,0)/rs.length)+'分':'--';
+  }
+  async function finish(){
+    if(!session)return;
+    clearInterval(tick);
+    const finished=session;
+    const rs=finished.records.filter(r=>!r.skipped);
+    const sum=document.getElementById(cfg.reportEl+'-summary');
+    if(sum&&rs.length){
+      const avg=Math.round(rs.reduce((a,b)=>a+b.r.score,0)/rs.length);
+      const avgDur=rs.reduce((a,b)=>a+b.r.dur,0)/rs.length;
+      const weakest=rs.reduce((a,b)=>a.r.score<b.r.score?a:b);
+      const fastCnt=rs.filter(r=>r.r.dur<20).length;
+      const thinCnt=rs.filter(r=>r.r.len<60).length;
+      const noStruct=rs.filter(r=>!['首先','其次','最后','第一','第二','综上'].some(m=>r.text.includes(m))).length;
+      let summary=`<div class="divider"></div><h3 style="font-size:16px;margin-bottom:10px;">总评报告：${avg} 分 · 平均用时 ${avgDur.toFixed(1)} 秒/题 · ${MODE_NAMES[finished.startMode]}</h3><ul class="tip-list">`;
+      summary+=`<li><b>最弱一题：</b>「${weakest.q.slice(0,30)}…」（${weakest.r.score} 分）—— ${weakest.r.tips[0]||'注意补充论据'}</li>`;
+      if(fastCnt)summary+=`<li>${fastCnt} 道题反应过快（<20秒），建议养成「停顿3秒→列提纲→作答」的节奏。</li>`;
+      if(thinCnt)summary+=`<li>${thinCnt} 道题内容单薄，使用 STAR 法则（情境-任务-行动-结果）扩充回答。</li>`;
+      if(noStruct)summary+=`<li>${noStruct} 道题缺少结构化表达，强制自己用「第一/第二/第三」开头。</li>`;
+      if(avg>=80)summary+=`<li>整体表现优秀！接下来重点做「压力面」训练：让同伴随机追问「为什么」「举个例子」。</li>`;
+      else if(avg>=60)summary+=`<li>整体中等偏上：按上方逐题建议针对性打磨2轮，预计可提升到80分以上。</li>`;
+      else summary+=`<li>整体需要加强：先针对高频题写好逐字稿并脱稿演练3遍，再回到模拟面试验证。</li>`;
+      summary+='</ul>';
+      sum.innerHTML=summary;
+      saveHistory({date:new Date().toLocaleString('zh-CN'),mode:finished.mode+' · '+($(cfg.typeSel).selectedOptions[0].textContent)+' · '+MODE_NAMES[finished.startMode],avg,avgDur:avgDur.toFixed(1),count:rs.length});
+    }
+    /* 录制收尾：报告中生成可回放 / 可下载的录制文件 */
+    const blob=await stopRec();
+    if(cfg.recEl)$(cfg.recEl).style.display='none';
+    if(blob&&sum){
+      const url=URL.createObjectURL(blob);
+      const isVideo=finished.startMode==='video';
+      const dv=document.createElement('div');dv.className='divider';
+      const h=document.createElement('h3');h.style.cssText='font-size:15px;margin:10px 0 8px;';
+      h.textContent='作答录制（'+(isVideo?'视频':'音频')+' · 可回放 / 下载）';
+      const player=document.createElement(isVideo?'video':'audio');
+      player.controls=true;player.src=url;
+      player.style.cssText=isVideo?'width:100%;border-radius:10px;background:#0b1020;margin-bottom:8px;':'width:100%;margin-bottom:8px;';
+      const a=document.createElement('a');
+      a.href=url;a.className='btn btn-ghost btn-sm';
+      a.download=(cfg.avKey==='iv'?'面试模拟':'竞赛答辩')+'-录制-'+Date.now()+'.webm';
+      a.textContent='下载录制文件';
+      sum.appendChild(dv);sum.appendChild(h);sum.appendChild(player);sum.appendChild(a);
+    }
+    /* 关闭预览并释放设备 */
+    setPreview(cfg.avKey,false);
+    stopAV(cfg.avKey);
+    $(cfg.qEl).innerHTML='<span style="opacity:.85;">本次模拟已结束，报告见右侧。可切换类型再来一轮。</span>';
+    $(cfg.answerEl).disabled=true;$(cfg.btnBegin).disabled=true;$(cfg.btnSubmit).disabled=true;$(cfg.btnSkip).disabled=true;
+    $(cfg.btnStart).disabled=false;$(cfg.btnEnd).disabled=true;
+    session=null;
+  }
+  return {start,begin,submit};
+}
+
+const ivEngine=makeMockEngine({
+  bank:type=>QUESTION_BANKS.iv[type],
+  qEl:'iv-question',qnoEl:'iv-qno',timerEl:'iv-timer',answerEl:'iv-answer',reportEl:'iv-report',
+  typeSel:'iv-type',btnStart:'btn-iv-start',btnEnd:'btn-iv-end',btnBegin:'btn-iv-begin',btnSubmit:'btn-iv-submit',btnSkip:'btn-iv-skip',
+  progEl:'iv-progress',avgDurEl:'iv-avg-dur',avgScoreEl:'iv-avg-score',label:'升学求职面试',
+  avKey:'iv',previewEl:'iv-preview',recEl:'iv-rec'
+});
+document.getElementById('btn-iv-start').addEventListener('click',()=>ivEngine.start());
+document.getElementById('btn-iv-end').addEventListener('click',()=>ivEngine.submit(true));
+document.getElementById('btn-iv-begin').addEventListener('click',()=>ivEngine.begin());
+document.getElementById('btn-iv-submit').addEventListener('click',()=>ivEngine.submit(false));
+document.getElementById('btn-iv-skip').addEventListener('click',()=>ivEngine.submit(true));
+
+const ciEngine=makeMockEngine({
+  bank:type=>QUESTION_BANKS.ci[type],
+  qEl:'ci-question',qnoEl:'ci-qno',timerEl:'ci-timer',answerEl:'ci-answer',reportEl:'ci-report',
+  typeSel:'ci-type',btnStart:'btn-ci-start',btnEnd:'btn-ci-end',btnBegin:'btn-ci-begin',btnSubmit:'btn-ci-submit',btnSkip:'btn-ci-skip',
+  progEl:'ci-progress',avgDurEl:'ci-avg-dur',avgScoreEl:'ci-avg-score',label:'竞赛答辩',
+  avKey:'ci',previewEl:'ci-preview',recEl:'ci-rec'
+});
+document.getElementById('btn-ci-start').addEventListener('click',()=>ciEngine.start());
+document.getElementById('btn-ci-end').addEventListener('click',()=>ciEngine.submit(true));
+document.getElementById('btn-ci-begin').addEventListener('click',()=>ciEngine.begin());
+document.getElementById('btn-ci-submit').addEventListener('click',()=>ciEngine.submit(false));
+document.getElementById('btn-ci-skip').addEventListener('click',()=>ciEngine.submit(true));
+
+/* ---------- 4. 训练记录 ---------- */
+function getHistory(){return JSON.parse(localStorage.getItem('mock_history')||'[]');}
+function saveHistory(rec){
+  const h=getHistory();h.unshift(rec);localStorage.setItem('mock_history',JSON.stringify(h.slice(0,30)));
+}
+function renderHistory(){
+  const h=getHistory();
+  const el=document.getElementById('history-list');
+  if(!h.length){el.innerHTML='<p class="muted">暂无记录。完成一次模拟面试后，成绩与用时将自动保存在本机浏览器中。</p>';return;}
+  el.innerHTML='<table><thead><tr><th>时间</th><th>类型</th><th>题数</th><th>均分</th><th>平均用时</th></tr></thead><tbody>'+
+    h.map(r=>`<tr><td>${r.date}</td><td>${r.mode}</td><td>${r.count}</td><td><span class="score-badge ${r.avg>=80?'score-good':r.avg>=60?'score-mid':'score-bad'}">${r.avg}分</span></td><td>${r.avgDur}s</td></tr>`).join('')+'</tbody></table>';
+}
+function clearHistory(){localStorage.removeItem('mock_history');renderHistory();}
+renderHistory();renderHomeTasks();
+
+/* ---------- 5. 快捷助手（内置知识库问答） ---------- */
+const KB=[
+  {keys:['计划','规划','安排','怎么复习','如何复习','备考'],
+   ans:'制定备考计划的核心是「倒排 + 分层」：\n1. 先确定考试日期，按 基础(约40%)→强化(35%)→冲刺(25%) 切分时间；\n2. 在备考中心上传大纲，系统会自动生成三阶段任务；\n3. 每天只定 3–5 个可完成任务，睡前10分钟复盘；\n4. 每周日做一套限时模考检验进度，动态调整下周计划。'},
+  {keys:['焦虑','紧张','压力','睡不着','心态','坚持','动力','放弃'],
+   ans:'考前焦虑非常正常，可以试试这三招：\n1. 把焦虑具体化：写下「我担心的是__」，你会发现90%的担忧都有具体解法；\n2. 用「5分钟起步法」：只要求自己学5分钟，通常进入状态后会自然继续；\n3. 每天30分钟有氧运动+固定作息，比多刷两小时题更能稳定发挥。\n记住：复习不完是常态，抓高频考点才是性价比之王。'},
+  {keys:['数学','高数','线代','概率','微积分'],
+   ans:'数学类科目的高性价比复习路线：\n1. 基础期：跟定一本讲义过知识点，每节做5道典型例题，不追难题；\n2. 强化期：按题型刷题（极限/中值定理/线代证明等），错题本记录「错因」而非题目；\n3. 冲刺期：近10–15年真题限时模考，重点二刷错题和公式推导。\n原则：看懂≠会做，一定要合上答案独立写一遍。'},
+  {keys:['英语','作文','单词','阅读','听力','四级','六级','雅思','托福'],
+   ans:'英语备考关键在「每天都碰」：\n1. 单词：每天30–50个新词+复习旧词，用真题语境记忆；\n2. 阅读：每天精读1篇真题，分析长难句结构而不是只对答案；\n3. 写作：整理2套自己的模板（现象解释型/观点对立型），每周仿写2篇并找人批改；\n4. 听力：精听比泛听重要——听一句写一句，直到写对为止。'},
+  {keys:['复试','导师','研究生'],
+   ans:'考研复试准备清单：\n1. 专业课：回归初试参考书+目标学院导师近年论文；\n2. 英语：准备1分钟和2分钟两版自我介绍，练熟专业词汇的英文表达；\n3. 项目/毕设：用STAR法则（情境-任务-行动-结果）准备讲稿，能扛住三层追问；\n4. 模拟：用本站「面试模拟」至少完整练3轮，把回答节奏压进2分钟/题。'},
+  {keys:['公务员','申论','行测','事业单位','结构化'],
+   ans:'公考结构化面试要点：\n1. 答题框架：表态(10%)→分析原因/影响(30%)→对策(50%)→总结(10%)；\n2. 每题思考30秒以内，作答2–3分钟，宁短勿滥；\n3. 积累10个万能人物/政策案例（乡村振兴、基层治理、数字经济等）；\n4. 每天至少3题对镜练或用本站的公务员题库模拟，录音复盘口头禅。'},
+  {keys:['教资','教师','试讲','结构化面试'],
+   ans:'教师资格面试（结构化+试讲+答辩）攻略：\n1. 结构化：掌握「应急应变/人际沟通/综合分析」三类模板；\n2. 试讲：按「导入(1min)→新授(5min)→巩固(2min)→小结作业(1min)」设计，板书要有主板书；\n3. 答辩：只答不辩，态度谦虚；\n4. 考前把所报学段的教材通一遍，重点篇目写简案。'},
+  {keys:['数模','数学建模','建模'],
+   ans:'数学建模竞赛快速上手路线：\n1. 组队铁律：一人建模、一人编程(Python/MATLAB)、一人论文写作，技能互补；\n2. 必学模型：评价类(层次分析/TOPSIS)、预测类(回归/时间序列)、优化类(线性/整数规划)；\n3. 赛前：完整做2–3套历年真题，固化论文模板；\n4. 赛中节奏：第一天下午定题+查文献，第二天出模型和代码，第三天写作+美化图表，留4小时机动。\n本站备赛中心有数模国赛最新赛程与提交方式。'},
+  {keys:['组队','队友','分工','团队'],
+   ans:'竞赛组队三原则：\n1. 技能互补：技术+表达+统筹至少占两样，避免三人同质；\n2. 责任到人：赛前就把「谁写代码/谁做PPT/谁答辩」写进组规；\n3. 先磨合后参赛：正式比赛前至少做一次全真模拟，暴露分歧并提前解决。\n建议2–3人小团队，人越多沟通成本越高。'},
+  {keys:['保研','夏令营','夏令营申请'],
+   ans:'保研夏令营准备时间线（大三下）：\n3–4月：整理排名、科研、竞赛材料，打磨个人陈述；\n5–6月：海投夏令营，联系导师（邮件=成绩+科研+为什么选他）；\n7–8月：参营，笔试重基础、面试重科研潜力；\n9月：预推免兜底。\n关键：一篇像样的参营论文/项目>>一堆水奖。'},
+  {keys:['自我介绍'],
+   ans:'高分自我介绍公式（1–2分钟版）：\n「我是谁（学校专业+排名/绩点，30秒）→ 我做过什么（1–2个STAR故事，60秒）→ 我为什么来（与报考方向/岗位匹配点，20秒）→ 结束语（感谢+期待）」。\n注意：不要复述简历，要讲「亮点故事」；语速放慢，结尾眼神交流。'},
+  {keys:['作息','睡眠','熬夜','时间安排','效率'],
+   ans:'备考作息建议：\n1. 固定起床和入睡时间（23:30前睡，7:00起），生物钟比时长重要；\n2. 用「90分钟专注+20分钟休息」的节律学习，比硬撑一整天效率高得多；\n3. 把最难的科目放在头脑最清醒的上午；\n4. 手机放在另一个房间——这是成本最低的效率提升法。'},
+  {keys:['竞赛','比赛','含金量','加分','综测'],
+   ans:'选择竞赛的优先级：\n1. 看认可度：教育部竞赛排行榜目录内的赛事（数模、电子设计、ACM、挑战杯、创新大赛等）保研考研都认；\n2. 看专业匹配：竞赛内容与目标方向一致时价值翻倍；\n3. 看投入产出：一年聚焦1–2个核心竞赛打透，比广撒网有效。\n本站备赛中心已整理好主流赛事的赛程与备赛方案，可按学科搜索。'},
+  {keys:['错题','错题本'],
+   ans:'高效错题本法：\n1. 只记「会做但做错」和「完全不会」两类题，粗心题标记即可；\n2. 每题写三行：错因→正确思路→防再错提醒；\n3. 每周日重做一遍本周错题，做对就划掉；\n4. 冲刺期只看错题本——它是你的个人漏洞数据库。'},
+  {keys:['面试紧张','怯场','害怕面试','表达'],
+   ans:'克服面试紧张：\n1. 脱敏训练：对镜讲→给家人讲→给陌生同学讲，逐级脱敏；\n2. 预演最坏情况：评委皱眉/打断/追问时，练一句缓冲话术「这个问题我分两点回答，如果理解有偏差请您指正」；\n3. 生理调节：面试前4-7-8呼吸法（吸4秒-屏7秒-呼8秒）做3轮；\n4. 把「我很紧张」换成「我身体在为表现做准备」，认知重构有实证效果。'}
+];
+const FALLBACK='这个问题超出了我内置知识库的范围。建议你：\n1. 换几种关键词再问一次（试试「数学」「复试」「数模」「焦虑」等）；\n2. 到对应板块的专项功能中获取系统指导（备考计划/面试模拟/竞赛日程）；\n3. 正式上线后这里将接入大模型 API，可以解答任意问题。';
+const FAQS=['如何制定复习计划','考前焦虑怎么办','考研复试怎么准备','数学建模怎么入门','竞赛如何组队','自我介绍怎么说','面试紧张怎么办','每天怎么安排作息'];
+const chatBox=document.getElementById('chat-box');
+const faqChips=document.getElementById('faq-chips');
+faqChips.innerHTML=FAQS.map(f=>`<span class="chip" onclick="ask('${f}')">${f}</span>`).join('');
+function addMsg(text,who){
+  const d=document.createElement('div');
+  d.className='msg '+who;d.textContent=text;
+  chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;
+}
+function ask(q){
+  q=(q||'').trim();if(!q)return;
+  addMsg(q,'user');
+  const typing=document.createElement('div');
+  typing.className='typing bot-msg';typing.textContent='正在思考…';
+  chatBox.appendChild(typing);chatBox.scrollTop=chatBox.scrollHeight;
+  setTimeout(()=>{
+    typing.remove();
+    const hit=KB.find(e=>e.keys.some(k=>q.includes(k)));
+    addMsg(hit?hit.ans:FALLBACK,'bot');
+  },600);
+}
+document.getElementById('btn-ask').addEventListener('click',()=>{const i=document.getElementById('ask-input');ask(i.value);i.value='';});
+document.getElementById('ask-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ask(e.target.value);e.target.value='';}
+});
+</script>
+</body>
+</html>
