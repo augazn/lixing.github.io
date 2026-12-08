@@ -11,7 +11,7 @@
 ## 运行
 直接双击 lixing-prep-platform.html 用浏览器打开。
 或本地起服务：python -m http.server 8000
-在线访问：https://augazn.github.io
+在线访问：https://augazn.github.io/lixing.github.io/
 
 ## 技术栈
 HTML5 + CSS3 + 原生 JavaScript，无外部依赖，localStorage 本地存储。
